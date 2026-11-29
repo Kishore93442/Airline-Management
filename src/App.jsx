@@ -4,9 +4,14 @@ import { AuthProvider } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
+import AppLayout from "./components/layout/AppLayout";
 
 import Login from "./pages/auth/Login";
 import Dashboard from "./pages/dashboard/Dashboard";
+import AirportList from "./pages/airports/AirportList";
+import TerminalList from "./pages/terminals/TerminalList";
+import GateList from "./pages/gates/GateList";
+import RouteList from "./pages/routes/RouteList";
 
 function App() {
   return (
@@ -17,7 +22,13 @@ function App() {
             <Route path="/login" element={<Login />} />
 
             <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<Dashboard />} />
+              <Route element={<AppLayout />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/airports" element={<AirportList />} />
+                <Route path="/terminals" element={<TerminalList />} />
+                <Route path="/gates" element={<GateList />} />
+                <Route path="/routes" element={<RouteList />} />
+              </Route>
             </Route>
 
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
