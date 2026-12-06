@@ -10,6 +10,8 @@ import {
   Wrench,
   ChevronLeft,
   ChevronRight,
+  PlaneTakeoff,
+  Globe,
 } from "lucide-react";
 
 const navigation = [
@@ -17,7 +19,11 @@ const navigation = [
   { label: "Airports", to: "/airports", icon: MapPinned, available: true },
   { label: "Terminals", to: "/terminals", icon: Building2, available: true },
   { label: "Gates", to: "/gates", icon: DoorOpen, available: true },
-  { label: "Routes", to: "/routes", icon: Plane, available: true },
+  { label: "Routes", to: "/routes", icon: Globe, available: true },
+  { label: "Aircraft Models", to: "/aircraft-models", icon: Plane, available: true },
+  { label: "Aircraft", to: "/aircraft", icon: PlaneTakeoff, available: true },
+  { label: "Flight Management", to: "/flights", icon: PlaneTakeoff, available: true },
+  { label: "Flight Dashboard", to: "/flight-dashboard", icon: Plane, available: true },
   { label: "Crew", to: "/crew", icon: Users, available: false },
   { label: "Maintenance", to: "/maintenance", icon: Wrench, available: false },
 ];

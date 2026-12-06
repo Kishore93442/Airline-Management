@@ -12,6 +12,10 @@ import AirportList from "./pages/airports/AirportList";
 import TerminalList from "./pages/terminals/TerminalList";
 import GateList from "./pages/gates/GateList";
 import RouteList from "./pages/routes/RouteList";
+import AircraftModelList from "./pages/fleet/AircraftModelList";
+import AircraftList from "./pages/fleet/AircraftList";
+import FlightList from "./pages/flights/FlightList";
+import FlightDashboard from "./pages/flights/FlightDashboard";
 
 function App() {
   return (
@@ -28,6 +32,10 @@ function App() {
                 <Route path="/terminals" element={<TerminalList />} />
                 <Route path="/gates" element={<GateList />} />
                 <Route path="/routes" element={<RouteList />} />
+                <Route path="/aircraft-models" element={<AircraftModelList />} />
+                <Route path="/aircraft" element={<AircraftList />} />
+                <Route path="/flights" element={<FlightList />} />
+                <Route path="/flight-dashboard" element={<FlightDashboard />} />
               </Route>
             </Route>
 
