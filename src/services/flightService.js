@@ -33,9 +33,23 @@ export const getFlightStats = async () => {
 
 // Update flight operational status
 export const updateFlightStatus = async (id, status) => {
-  const response = await api.post(
+  const response = await api.patch(
     `/flights/${id}/update-status/`,
     { status }
   );
+  return response.data;
+};
+
+// Get individual flight details
+export const getFlightById = async (id) => {
+  const response = await api.get(`/flights/${id}/`);
+  return response.data;
+};
+
+export const getFlightStatusHistory = async (flightId) => {
+  const response = await api.get(
+    `/flights/${flightId}/status-history/`
+  );
+
   return response.data;
 };

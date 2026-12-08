@@ -16,6 +16,7 @@ import AircraftModelList from "./pages/fleet/AircraftModelList";
 import AircraftList from "./pages/fleet/AircraftList";
 import FlightList from "./pages/flights/FlightList";
 import FlightDashboard from "./pages/flights/FlightDashboard";
+import FlightDetails from "./pages/flights/FlightDetails";
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
                 <Route path="/aircraft" element={<AircraftList />} />
                 <Route path="/flights" element={<FlightList />} />
                 <Route path="/flight-dashboard" element={<FlightDashboard />} />
+                <Route path="/flights/:id" element={<FlightDetails />} />
               </Route>
             </Route>
 

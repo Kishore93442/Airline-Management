@@ -20,6 +20,7 @@ const config = {
   plural: "Flights",
 
   related: "flight",
+  detailsPath: "/flights",
 
   searchPlaceholder: "Search flight number, route or aircraft...",
 

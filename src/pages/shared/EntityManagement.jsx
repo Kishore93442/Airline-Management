@@ -7,6 +7,7 @@ import {
   CirclePlus,
   LoaderCircle,
   Pencil,
+  Eye,
   RefreshCw,
   Search,
   Trash2,
@@ -16,6 +17,7 @@ import { getAirports, getTerminals } from "../../services/airportService";
 import { getAircraftModels } from "../../services/fleetService";
 import { getRoutes } from "../../services/routeService";
 import { getAircraft } from "../../services/fleetService";
+import { useNavigate } from "react-router-dom";
 
 const STATUS_LABELS = {
   ACTIVE: "Active",
@@ -275,6 +277,7 @@ export default function EntityManagement({ config }) {
     routes: [],
     aircraft: [],
   });
+  const navigate = useNavigate();
 
   const loadRelated = useCallback(async () => {
     setRelatedLoading(true);
@@ -670,6 +673,17 @@ export default function EntityManagement({ config }) {
                             ))}
                           </select>
                         )}
+
+                        {config.detailsPath && (
+                          <button
+                            type="button"
+                            onClick={() => navigate(`${config.detailsPath}/${item.id}`)}
+                            title="View details"
+                            className="rounded-lg p-2 text-slate-400 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/10"
+                          >
+                            <Eye size={16} />
+                          </button>
+                        )}                       
 
                         <button
                           type="button"
